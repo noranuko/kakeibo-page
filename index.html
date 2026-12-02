@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>家計簿</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>家計簿</h1>
+  </header>
+
+  <main>
+    <section aria-labelledby="entry-heading">
+      <h2 id="entry-heading">収支を登録</h2>
+      <form>
+        <p>
+          <label for="date">日付</label>
+          <input id="date" name="date" type="date" required>
+        </p>
+        <p>
+          <label for="item">品目</label>
+          <input id="item" name="item" type="text" required>
+        </p>
+        <p>
+          <label for="type">収支の種類</label>
+          <select id="type" name="type" required>
+            <option value="">選択してください</option>
+            <option value="expense">支出</option>
+            <option value="income">収入</option>
+          </select>
+        </p>
+        <p>
+          <label for="amount">金額（円）</label>
+          <input id="amount" name="amount" type="number" min="1" step="1" required>
+        </p>
+        <button type="submit">登録</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="list-heading">
+      <h2 id="list-heading">収支の一覧</h2>
+      <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">日付</th>
+            <th scope="col">品目</th>
+            <th scope="col">収支の種類</th>
+            <th scope="col">金額</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      </div>
+      <p class="total">合計金額 <output>0円</output></p>
+    </section>
+  </main>
+</body>
+</html>
